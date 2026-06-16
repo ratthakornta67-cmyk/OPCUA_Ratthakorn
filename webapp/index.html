@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLC Network Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>PLC Network Simulator</h1>
+        <p>จำลองการส่งข้อมูลระหว่างพีแอลซีหลายตัว พร้อมสัญญาณสถานะและประวัติการส่งข้อมูล</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="startBtn" class="primary">เริ่มจำลอง</button>
+            <button id="stopBtn" class="secondary" disabled>หยุดจำลอง</button>
+            <label>
+                ความเร็วจำลอง:
+                <input id="speedRange" type="range" min="300" max="1200" step="100" value="800" />
+                <span id="speedLabel">800 ms</span>
+            </label>
+        </section>
+
+        <section class="network">
+            <div class="plc-card" id="plc1">
+                <h2>PLC 1</h2>
+                <div class="status">สถานะ: <span class="value" id="status1">พร้อม</span></div>
+                <div>ค่าเซนเซอร์: <span class="value" id="value1">0.00</span></div>
+                <div>ส่งข้อมูลล่าสุด: <span class="value" id="msg1">-</span></div>
+            </div>
+
+            <div class="arrows">
+                <div class="arrow">PLC 1 → PLC 2</div>
+                <div class="arrow">PLC 2 → PLC 3</div>
+                <div class="arrow">PLC 3 → PLC 1</div>
+            </div>
+
+            <div class="plc-card" id="plc2">
+                <h2>PLC 2</h2>
+                <div class="status">สถานะ: <span class="value" id="status2">พร้อม</span></div>
+                <div>ค่าเซนเซอร์: <span class="value" id="value2">0.00</span></div>
+                <div>ส่งข้อมูลล่าสุด: <span class="value" id="msg2">-</span></div>
+            </div>
+
+            <div class="plc-card" id="plc3">
+                <h2>PLC 3</h2>
+                <div class="status">สถานะ: <span class="value" id="status3">พร้อม</span></div>
+                <div>ค่าเซนเซอร์: <span class="value" id="value3">0.00</span></div>
+                <div>ส่งข้อมูลล่าสุด: <span class="value" id="msg3">-</span></div>
+            </div>
+        </section>
+
+        <section class="log-panel">
+            <h2>ประวัติการแลกเปลี่ยนข้อมูล</h2>
+            <div id="log" class="log"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
